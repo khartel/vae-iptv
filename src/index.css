@@ -99,3 +99,59 @@ input:focus-visible {
     transform 200ms ease-out,
     box-shadow 200ms ease-out;
 }
+
+/* Phase 8: CSS Grid fallback for the target LG TV's Chrome 53 webview.
+   Unlike @layer/oklch() (down-leveled at build time via postcss.config.js),
+   Grid layout is a genuine engine gap — Chrome didn't ship it until v57 —
+   so no amount of build-time transformation can revive it. @supports
+   feature-querying it is the standard, zero-JS way to serve a flexbox
+   equivalent only to browsers that truly lack grid; every grid-cols-N
+   variant actually used in the app (see FavoritesPage/HomePage/LiveTvPage/
+   MoviesPage/SearchPage/SeriesPage) needs a matching flex-basis here.
+   `gap` on flex containers is itself unsupported pre-Chrome 84, hence the
+   negative-margin/margin trick instead of relying on the gap-* utilities. */
+@supports not (display: grid) {
+  .grid {
+    display: flex;
+    flex-wrap: wrap;
+    margin: -8px;
+  }
+  .grid > * {
+    margin: 8px;
+    box-sizing: border-box;
+  }
+  .grid-cols-2 > * {
+    flex: 0 0 calc(50% - 16px);
+  }
+  .grid-cols-3 > * {
+    flex: 0 0 calc(33.333% - 16px);
+  }
+
+  @media (min-width: 640px) {
+    .sm\:grid-cols-3 > * {
+      flex-basis: calc(33.333% - 16px);
+    }
+    .sm\:grid-cols-4 > * {
+      flex-basis: calc(25% - 16px);
+    }
+  }
+  @media (min-width: 1024px) {
+    .lg\:grid-cols-4 > * {
+      flex-basis: calc(25% - 16px);
+    }
+    .lg\:grid-cols-5 > * {
+      flex-basis: calc(20% - 16px);
+    }
+    .lg\:grid-cols-6 > * {
+      flex-basis: calc(16.666% - 16px);
+    }
+  }
+  @media (min-width: 1280px) {
+    .xl\:grid-cols-5 > * {
+      flex-basis: calc(20% - 16px);
+    }
+    .xl\:grid-cols-6 > * {
+      flex-basis: calc(16.666% - 16px);
+    }
+  }
+}

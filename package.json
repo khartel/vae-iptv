@@ -17,7 +17,6 @@
   },
   "dependencies": {
     "@noriginmedia/norigin-spatial-navigation": "^3.3.0",
-    "@tailwindcss/vite": "^4.3.3",
     "abortcontroller-polyfill": "^1.7.8",
     "hls.js": "^1.6.17",
     "lucide-react": "^1.30.0",
@@ -28,6 +27,9 @@
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
+    "@csstools/postcss-cascade-layers": "^6.0.0",
+    "@csstools/postcss-oklab-function": "^5.0.7",
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

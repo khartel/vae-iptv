@@ -1,6 +1,5 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
 import legacy from '@vitejs/plugin-legacy'
 
 // https://vite.dev/config/
@@ -11,14 +10,11 @@ export default defineConfig({
   base: './',
   plugins: [
     react(),
-    tailwindcss(),
-    // The target LG TV's webview reports Chrome/53 (2016) via its user
-    // agent — genuinely too old to support `<script type="module">`
-    // (needs Chrome 61+), so it silently skips the normal build's script
-    // tag entirely (no error, nothing renders). This emits an additional
-    // down-leveled + polyfilled bundle, loaded via <script nomodule>,
-    // which is what actually runs on-device; modern browsers still get
-    // the regular module bundle.
+    // Tailwind's CSS itself is now handled by postcss.config.js (see there
+    // for why: @tailwindcss/vite bypasses PostCSS entirely, which would
+    // skip the cascade-layers/oklch down-leveling this TV's browser needs).
+    // The legacy JS plugin below is unrelated — it targets the same TV but
+    // for JS module support, not CSS.
     legacy({ targets: ['chrome >= 53'] }),
   ],
 })
