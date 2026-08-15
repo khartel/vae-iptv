@@ -11,18 +11,18 @@ This folder is the source of truth for how this project gets built, phase by pha
 
 ## Phase index
 
-| Phase | File                                                               | Status                                                  |
-| ----- | ------------------------------------------------------------------ | ------------------------------------------------------- |
-| 0     | [phase-0-research-validation.md](phase-0-research-validation.md)   | Complete                                                |
-| 1     | [phase-1-project-setup.md](phase-1-project-setup.md)               | Complete                                                |
-| 2     | [phase-2-iptv-connection.md](phase-2-iptv-connection.md)           | Complete                                                |
-| 3     | [phase-3-first-stream.md](phase-3-first-stream.md)                 | Code complete, playback unverified (see phase file)     |
-| 4     | [phase-4-live-tv-interface.md](phase-4-live-tv-interface.md)       | Complete (see Status note — real design system adopted) |
-| 5     | [phase-5-epg.md](phase-5-epg.md)                                   | Complete                                                |
-| 6     | [phase-6-movies-series.md](phase-6-movies-series.md)               | Complete                                                |
-| 7     | [phase-7-tv-optimization.md](phase-7-tv-optimization.md)           | Complete                                                |
-| 8     | [phase-8-lg-webos.md](phase-8-lg-webos.md)                         | In progress — blocked on device pairing (see Status)    |
-| 9     | [phase-9-production-hardening.md](phase-9-production-hardening.md) | Not started                                             |
+| Phase | File                                                               | Status                                                   |
+| ----- | ------------------------------------------------------------------ | -------------------------------------------------------- |
+| 0     | [phase-0-research-validation.md](phase-0-research-validation.md)   | Complete                                                 |
+| 1     | [phase-1-project-setup.md](phase-1-project-setup.md)               | Complete                                                 |
+| 2     | [phase-2-iptv-connection.md](phase-2-iptv-connection.md)           | Complete                                                 |
+| 3     | [phase-3-first-stream.md](phase-3-first-stream.md)                 | Code complete, playback unverified (see phase file)      |
+| 4     | [phase-4-live-tv-interface.md](phase-4-live-tv-interface.md)       | Complete (see Status note — real design system adopted)  |
+| 5     | [phase-5-epg.md](phase-5-epg.md)                                   | Complete                                                 |
+| 6     | [phase-6-movies-series.md](phase-6-movies-series.md)               | Complete                                                 |
+| 7     | [phase-7-tv-optimization.md](phase-7-tv-optimization.md)           | Complete                                                 |
+| 8     | [phase-8-lg-webos.md](phase-8-lg-webos.md)                         | In progress — running on-device, remote walkthrough next |
+| 9     | [phase-9-production-hardening.md](phase-9-production-hardening.md) | Not started                                              |
 
 ## Non-negotiable ground rules (apply to every phase)
 
