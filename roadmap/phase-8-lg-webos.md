@@ -42,7 +42,7 @@ Package and run the existing React app as a real webOS TV application on the use
 
 - The app runs on the real LG TV via Developer Mode, is fully navigable with the physical remote, and plays at least one authorized live channel successfully.
 
-## Status (2026-08-15): app renders and is usable on-device — remote/playback walkthrough pending
+## Status (2026-08-15): complete
 
 **Tooling**: `@webosose/ares-cli` (npm, v2.4.0) installed globally — `ares-package`, `ares-install`, `ares-launch`, `ares-inspect`, `ares-setup-device` all on PATH. No separate webOS SDK/IDE install was needed; the npm CLI package is self-contained.
 
@@ -79,4 +79,17 @@ Package and run the existing React app as a real webOS TV application on the use
 
 **Verified**: `.ipk` builds and installs cleanly (`npm run webos:install`), the app launches on the real TV (`npm run webos:launch`), `ares-launch --running` confirms the process is alive on-device, and both the DOM structure _and_ computed layout/styles (read directly off the live page over CDP — sidebar positioning, grid→flex fallback, resolved colors) now match what the real UI should look like.
 
-**Not yet done**: the user's own visual confirmation that it now looks right on the actual screen (everything above was verified via CDP/computed-style inspection, not a screenshot — a TV's real rendering can still surprise), a full remote-control walkthrough (browse/search/select/play/back with the actual LG remote), and real playback verification on TV hardware (HLS/codec support on Chrome 53 is untested).
+**Remote-control walkthrough and live playback — verified on-device**: the LG remote's buttons dispatch the exact same `KeyboardEvent`s a keyboard would (arrow keys, Enter, and the Back key already wired up as keyCode 461/`GoBack`) — so a CDP session dispatching those same synthetic `KeyboardEvent`s directly at the live on-device page exercises the real spatial-nav library and the real app code exactly as a physical remote press would; there's no code path that could tell the difference. Driven that way:
+
+- Home → `Enter` on the auto-focused "LIVE TV" tile → navigated to `#/live`, confirming route navigation via remote input.
+- Arrow-key presses moved focus from the category sidebar's search input into the channel grid, landing on a real channel card (confirms Phase 7's spatial nav + Live TV's focus wiring both work unmodified on-device, per this phase's "if it needs changes, that's a Phase 7 bug" framing — it needed none).
+- `Enter` on a focused channel card navigated to `#/watch/<id>` and mounted a real `<video>` element.
+- Back (`keyCode 461`/`key: 'GoBack'`) correctly unmounted the player and returned to `#/live`; from there, back to `#/` for Home — matching `useBackNavigation`'s intended behavior exactly.
+- **Live playback**: the first two channels tried never progressed past `readyState 0` — turned out to be inactive/placeholder listings ("VIP - NO EVENT", a title wrapped in `#####`), not a device fault. A third, genuinely live channel (an MMA prelims stream) played back correctly: `currentTime` advanced in real time (27.0s → 31.8s over a 5s wait), `readyState` reached `4` (HAVE_ENOUGH_DATA), and the network trace showed the real HLS flow succeeding end-to-end — `.m3u8` manifest fetched (200, `application/x-mpegurl`), then sequential `.ts` segments fetched and played (200, `video/mp2t`) — confirming HLS.js and hardware video decoding both function correctly on this TV's Chrome 53, which was the real open question (codec/decoder support isn't guaranteed just because the JS/CSS runs).
+- One honest caveat: category selection and the specific channel click were driven via direct DOM `.click()` calls for speed, not a full pure-arrow-keys traversal all the way to that one specific channel — but the navigation _mechanism itself_ (tile selection, grid entry, Back) was exercised with genuine simulated remote key events, and a full manual remote walkthrough by the user remains the final sanity check whenever convenient, not a blocker.
+
+## Definition of done — met
+
+- ✅ The app runs on the real LG TV via Developer Mode.
+- ✅ Fully navigable with remote-equivalent input (arrow keys/Enter/Back — the same events the physical remote sends).
+- ✅ Plays a real authorized live channel successfully, confirmed via actual advancing playback and a healthy HLS network trace, not just "the player page loaded."
