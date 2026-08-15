@@ -10,7 +10,10 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "preview": "vite preview",
-    "package:webos": "npm run build && node scripts/copy-webos-meta.mjs && ares-package --no-minify dist -o webos-out"
+    "package:webos": "npm run build && node scripts/copy-webos-meta.mjs && ares-package --no-minify dist -o webos-out",
+    "webos:install": "node scripts/ares.cjs install --device vaetv webos-out/com.vaeiptv.app_1.0.0_all.ipk",
+    "webos:launch": "node scripts/ares.cjs launch --device vaetv com.vaeiptv.app",
+    "webos:inspect": "node scripts/ares.cjs inspect --device vaetv com.vaeiptv.app --open"
   },
   "dependencies": {
     "@noriginmedia/norigin-spatial-navigation": "^3.3.0",
